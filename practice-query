@@ -1,0 +1,334 @@
+-- use dishant database
+USE dishant;
+
+
+
+
+-- create table users
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    gender ENUM('Male', 'Female', 'Other'),
+    date_of_birth DATE,
+    salary DECIMAL(10, 2),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+
+
+
+-- insert data
+INSERT INTO users (name, email, gender, date_of_birth, salary) VALUES
+('Aarav', 'aarav@example.com', 'Male', '1995-05-14', 65000.00),
+('Ananya', 'ananya@example.com', 'Female', '1990-11-23', 72000.00),
+('Raj', 'raj@example.com', 'Male', '1988-02-17', 58000.00),
+('Sneha', 'sneha@example.com', 'Female', '2000-08-09', 50000.00),
+('Farhan', 'farhan@example.com', 'Male', '1993-12-30', 61000.00),
+('Priyanka', 'priyanka@example.com', 'Female', '1985-07-12', 84000.00),
+('Aisha', 'aisha@example.com', 'Female', '1997-03-25', 56000.00),
+('Aditya', 'aditya@example.com', 'Male', '1992-06-17', 69000.00),
+('Meera', 'meera@example.com', 'Female', '1989-09-05', 77000.00),
+('Ishaan', 'ishaan@example.com', 'Male', '2001-10-02', 45000.00),
+('Tanvi', 'tanvi@example.com', 'Female', '1994-04-18', 62000.00),
+('Rohan', 'rohan@example.com', 'Male', '1986-12-01', 75000.00),
+('Zoya', 'zoya@example.com', 'Female', '1998-01-15', 54000.00),
+('Karan', 'karan@example.com', 'Male', '1990-08-22', 68000.00),
+('Nikita', 'nikita@example.com', 'Female', '1987-03-10', 71000.00),
+('Manav', 'manav@example.com', 'Male', '1996-11-29', 61000.00),
+('Divya', 'divya@example.com', 'Female', '1991-02-28', 57000.00),
+('Harshit', 'harshit@example.com', 'Male', '1993-09-09', 65000.00),
+('Ritika', 'ritika@example.com', 'Female', '1999-05-05', 52000.00),
+('Imran', 'imran@example.com', 'Male', '1995-07-30', 63000.00),
+('Juhi', 'juhi@example.com', 'Female', '1992-10-14', 59000.00),
+('Tushar', 'tushar@example.com', 'Male', '1990-01-08', 73000.00),
+('Lata', 'lata@example.com', 'Female', '1984-11-11', 78000.00),
+('Yash', 'yash@example.com', 'Male', '1997-06-06', 64000.00),
+('Fatima', 'fatima@example.com', 'Female', '1993-03-03', 55000.00);
+
+
+
+
+
+-- show table
+select * from users;
+
+
+
+
+
+-- for rename table
+rename table users to dr;
+
+
+
+
+-- for rename table
+rename table dr to users;
+
+
+
+
+-- add column in table
+alter table users add column new_data boolean default true;
+
+
+
+
+-- drop column
+alter table users drop column new_data;
+
+
+
+
+
+-- modify column
+alter table users modify column name varchar(500);
+
+
+
+
+-- modify column
+alter table users modify column email varchar(100) after id;
+
+
+
+
+-- modify column 
+alter table users modify column email varchar(100) after name;
+
+
+
+
+-- some select querys
+select id,name from users;
+
+select id,name from users where gender='female';
+
+select * from users where date_of_birth <'1995-09-09';
+
+select * from users where id>=10;
+
+select * from users where date_of_birth is null;
+
+select * from users where date_of_birth between '1990-09-09' and '1999-09-09';
+
+select * from users where salary between '50000' and '60000';
+
+select * from users where gender in ('male','female');
+
+select * from users where gender in ('male','female') limit 5;
+
+select * from users where gender='female' and salary>=70000;
+
+select * from users where gender='male' or salary>=70000;
+
+
+
+
+-- some update querys
+update users set salary=90000 where id=1;
+
+update users set salary=9000 , gender='female' where id=1;
+
+
+
+
+-- delete query
+delete from users where id=2;
+
+
+
+-- functions
+select count(*) from users;
+
+select count(*) from users where gender='male';
+
+select min(salary) from users;
+
+select min(salary) from users where gender='male';
+
+select min(salary) as min_salary , max(salary) as max_salary from users where gender='female';
+
+select sum(salary) from users;
+
+select avg(salary) as average_salary from users;
+
+select gender , sum(salary) as total_salary from users group by gender;
+
+select id, name , length(name) as length from users;
+
+select id, name ,lower(name) as lower_name , length(name) as length from users;
+
+select id, name ,lower(name) as lower_name , length(name) as length , concat(upper(name),'23423') as concat_name from users;
+
+select id, name , length(name) as length , now() as time from users;
+
+select id, name ,lower(name) as lower_name , length(name) as length , concat(upper(name),'23423') as concat_name , year(date_of_birth) as year from users;
+
+select id, name ,lower(name) as lower_name , length(name) as length , concat(upper(name),'23423') as concat_name , date(date_of_birth) as dob from users;
+
+select id, name , if(gender='female','yes','no') as female from users;
+
+
+
+
+
+-- create new table for forein key
+create table addresses(
+       id int auto_increment primary key,
+       user_id int,
+       street varchar(200),
+       city varchar(300),
+       state varchar(20),
+       pincode varchar(10),
+       constraint fk_user foreign key (user_id) references users(id) on delete cascade
+);
+
+
+
+-- insert data into second table
+INSERT INTO addresses (user_id, street, city, state, pincode) VALUES
+(1,  '12 MG Road',        'Ahmedabad',  'Gujarat',         '380001'),
+(3,  '45 Park Street',   'Kolkata',     'West Bengal',     '700016'),
+(4,  '78 Lake View',     'Delhi',       'Delhi',           '110002'),
+(5,  '221 Baker Street', 'Mumbai',      'Maharashtra',     '400001'),
+(6,  '19 Green Nagar',   'Pune',        'Maharashtra',     '411002'),
+(7,  '89 Lake View',     'Bangalore',   'Karnataka',       '560001'),
+(8,  '55 Ring Road',     'Jaipur',      'Rajasthan',       '302002'),
+(9,  '101 River Front',  'Surat',       'Gujarat',         '395003'),
+(10, '14 Green Avenue',  'Delhi',       'Delhi',           '110001'),
+(11, '67 Ashok Marg',    'Lucknow',     'Uttar Pradesh',   '226001'),
+(12, '77 Rose Garden',   'Chandigarh',  'Punjab',          '160017'),
+(13, '23 Pearl Street',  'Hyderabad',   'Telangana',       '500001'),
+(14, '90 Hill Road',     'Mumbai',      'Maharashtra',     '400050'),
+(15, '9 Hill Road',      'Pune',        'Maharashtra',     '411001'),
+(16, '44 Civil Lines',   'Nagpur',      'Maharashtra',     '440001'),
+(17, '88 New Town',      'Kolkata',     'West Bengal',     '700156'),
+(18, '33 River Side',    'Indore',      'Madhya Pradesh',  '452001'),
+(19, '61 MG Nagar',      'Bhopal',      'Madhya Pradesh',  '462001'),
+(20, '56 Palm Street',   'Jaipur',      'Rajasthan',       '302001'),
+(21, '72 IT Park',       'Noida',       'Uttar Pradesh',   '201301'),
+(22, '18 Sector Road',   'Gurgaon',     'Haryana',         '122001'),
+(23, '95 Temple Street', 'Madurai',     'Tamil Nadu',      '625001'),
+(24, '39 Beach Road',    'Chennai',     'Tamil Nadu',      '600001'),
+(25, '101 Sunrise Lane', 'Surat',       'Gujarat',         '395003');
+
+
+
+-- query
+delete from users where id=1;
+DELETE FROM addresses WHERE id IN (3, 7, 12, 18);
+
+
+
+
+-- inner join query
+SELECT users.name, addresses.city FROM users INNER JOIN addresses ON users.id = addresses.user_id;
+
+
+-- left join query
+SELECT users.name, addresses.city FROM users left JOIN addresses ON users.id = addresses.user_id;
+
+
+-- right join query
+SELECT users.name, addresses.city FROM users right JOIN addresses ON users.id = addresses.user_id;
+
+
+
+
+-- create new table for union
+CREATE TABLE admin_users (
+id INT PRIMARY KEY,
+ name VARCHAR(100),
+ email VARCHAR(100),
+ gender ENUM('Male', 'Female', 'Other'),
+ date_of_birth DATE,
+ salary INT
+);
+
+
+
+
+-- insert some data into admin_users table
+INSERT INTO admin_users (id, name, email, gender, date_of_birth, salary) VALUES
+(101, 'Anil Kumar', 'anil@example.com', 'Male', '1985-04-12', 60000),
+(102, 'Pooja Sharma', 'pooja@example.com', 'Female', '1992-09-20', 58000),
+(103, 'Rakesh Yadav', 'rakesh@example.com', 'Male', '1989-11-05', 54000),
+(104, 'Fatima Begum', 'fatima@example.com', 'Female', '1990-06-30', 62000);
+
+
+-- union querys
+select name from users union select name from admin_users;
+
+select name , email from users union select name , email from admin_users;
+
+select name , email , 'users' as role from users union select name , email , 'admin_users' as role from admin_users;
+
+select name , email , 'users' as role from users union select name , email , 'admin_users' as role from admin_users order by name;
+
+
+
+-- modify users table
+ALTER TABLE users ADD COLUMN referred_by_id INT;
+
+
+-- insert data into new column
+UPDATE users SET referred_by_id = 1 WHERE id IN (2, 3 ,13, 14 , 15 , 16 , 18 ,20);
+
+UPDATE users SET referred_by_id = 2 WHERE id = 4;
+
+
+
+
+-- self join query
+SELECT 
+  a.id,
+  a.name AS user_name,
+  b.name AS referred_by
+FROM users a
+LEFT JOIN users b 
+ON a.referred_by_id = b.id;
+
+
+
+
+-- create view
+CREATE VIEW high_salary_users AS SELECT id, name, salary FROM users WHERE salary > 70000;
+
+SELECT * FROM high_salary_users;
+
+
+
+-- for show index of table
+show indexes from users;
+
+
+-- create index
+create index idx_gender on users(gender);
+
+
+-- drop index
+drop index idx_gender on users;
+
+
+
+
+--sub querys
+SELECT id, name, salary FROM users WHERE salary > ( SELECT AVG(salary) FROM users);
+
+SELECT id, name, referred_by_id FROM users WHERE referred_by_id IN (SELECT id FROM users WHERE salary > 75000);
+
+SELECT name, salary, (SELECT AVG(salary) FROM users) AS average_salary FROM users;
+
+
+
+
+
+-- group by query
+SELECT gender, AVG(salary) AS average_salary FROM users GROUP BY gender;
+
+SELECT gender, AVG(salary) AS average_salary, COUNT(*) AS total FROM users  GROUP BY gender;
+
+SELECT gender, AVG(salary) AS average_salary, COUNT(*) AS total FROM users  GROUP BY gender having avg(salary)<75000;
